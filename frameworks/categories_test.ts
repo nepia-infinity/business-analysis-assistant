@@ -1,9 +1,9 @@
-import { frameworkDefinitions } from "./framework_definitions.ts";
+import { frameworkDefinitions } from "./index.ts";
 import {
   frameworkCategories,
   getFrameworkCategory,
   getFrameworkChoice,
-} from "./framework_categories.ts";
+} from "./categories.ts";
 
 const assertEquals = (actual: unknown, expected: unknown): void => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

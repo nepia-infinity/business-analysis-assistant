@@ -1,12 +1,12 @@
 import { DefineFunction, Schema, SlackFunction } from "deno-slack-sdk/mod.ts";
-import { getEnvValue } from "../utils/env.ts";
+import { getEnvValue } from "../config/env.ts";
 import {
-  buildBusinessAnalysisModal,
   CATEGORY_ACTION_ID,
   readModalState,
   validateModalState,
   VIEW_CALLBACK_ID,
-} from "../views/business_analysis_modal.ts";
+} from "../views/modal_state.ts";
+import { buildBusinessAnalysisModal } from "../views/business_analysis_modal.ts";
 
 export const OpenBusinessAnalysisFormFunctionDefinition = DefineFunction({
   callback_id: "open_business_analysis_form",

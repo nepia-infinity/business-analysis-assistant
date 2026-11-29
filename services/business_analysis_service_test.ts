@@ -1,4 +1,4 @@
-import { generateBusinessAnalysis } from "./sakana_ai_client.ts";
+import { generateBusinessAnalysis } from "./business_analysis_service.ts";
 
 const assertEquals = (actual: unknown, expected: unknown): void => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

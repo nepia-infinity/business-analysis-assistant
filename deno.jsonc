@@ -10,7 +10,10 @@
       "manifest.ts",
       "triggers",
       "types",
-      "utils",
+      "clients",
+      "config",
+      "frameworks",
+      "services",
       "views",
       "workflows"
     ]
@@ -24,7 +27,10 @@
       "manifest.ts",
       "triggers",
       "types",
-      "utils",
+      "clients",
+      "config",
+      "frameworks",
+      "services",
       "views",
       "workflows"
     ]

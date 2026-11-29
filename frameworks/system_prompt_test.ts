@@ -1,5 +1,5 @@
-import { frameworkDefinitions } from "./framework_definitions.ts";
-import { getFrameworkSystemPrompt } from "./framework_system_prompt.ts";
+import { frameworkDefinitions } from "./index.ts";
+import { getFrameworkSystemPrompt } from "./system_prompt.ts";
 
 const assertIncludes = (actual: string, expected: string): void => {
   if (!actual.includes(expected)) {

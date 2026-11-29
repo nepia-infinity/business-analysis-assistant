@@ -211,9 +211,12 @@ Deno.test("generateBusinessAnalysis reports non-JSON HTTP errors", async () => {
   try {
     await generateBusinessAnalysis("swot", "分析対象", {
       apiKey: "test-key",
-      fetcher: () => Promise.resolve(new Response("<html>Unavailable</html>", {
-        status: 503,
-      })),
+      fetcher: () =>
+        Promise.resolve(
+          new Response("<html>Unavailable</html>", {
+            status: 503,
+          }),
+        ),
     });
   } catch (error) {
     errorMessage = error instanceof Error ? error.message : String(error);

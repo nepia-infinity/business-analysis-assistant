@@ -29,7 +29,9 @@ export const frameworkCategories: FrameworkCategory[] = [
     value: "business-market",
     title: "事業・市場分析",
     description: "事業、市場、外部環境を整理します",
-    frameworks: frameworks.filter(({ category }) => category === "business-market")
+    frameworks: frameworks.filter(({ category }) =>
+      category === "business-market"
+    )
       .map(({ id, title, description }) => ({ value: id, title, description })),
   },
   {
@@ -43,7 +45,9 @@ export const frameworkCategories: FrameworkCategory[] = [
     value: "resources-organization",
     title: "経営資源・組織分析",
     description: "競争優位や組織の状態を整理します",
-    frameworks: frameworks.filter(({ category }) => category === "resources-organization")
+    frameworks: frameworks.filter(({ category }) =>
+      category === "resources-organization"
+    )
       .map(({ id, title, description }) => ({ value: id, title, description })),
   },
   {
@@ -57,14 +61,18 @@ export const frameworkCategories: FrameworkCategory[] = [
     value: "communication",
     title: "コミュニケーション分析",
     description: "対人行動と効果的な接し方を整理します",
-    frameworks: frameworks.filter(({ category }) => category === "communication")
+    frameworks: frameworks.filter(({ category }) =>
+      category === "communication"
+    )
       .map(({ id, title, description }) => ({ value: id, title, description })),
   },
   {
     value: "behavior-change",
     title: "行動変容・変化推進",
     description: "変化を促すための動機づけや働きかけを整理します",
-    frameworks: frameworks.filter(({ category }) => category === "behavior-change")
+    frameworks: frameworks.filter(({ category }) =>
+      category === "behavior-change"
+    )
       .map(({ id, title, description }) => ({ value: id, title, description })),
   },
 ];

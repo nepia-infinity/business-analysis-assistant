@@ -4,7 +4,8 @@ export default {
   id: "familiarize-idea" as const,
   category: "behavior-change" as const,
   title: "アイデアに慣らすための戦術（惰性克服の7観点）",
-  description: "新しいアイデアへの抵抗を和らげ、親近感を高める7つの観点を整理します",
+  description:
+    "新しいアイデアへの抵抗を和らげ、親近感を高める7つの観点を整理します",
   label: "アイデアに慣らすための戦術",
   perspectives: [
     { key: "decision_lead_time", label: "意思決定までの時間" },

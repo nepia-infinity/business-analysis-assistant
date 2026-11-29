@@ -66,7 +66,9 @@ export const requestCompletion = async (
   let body: SakanaChatCompletion;
   try {
     const parsed: unknown = await response.json();
-    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    if (
+      typeof parsed !== "object" || parsed === null || Array.isArray(parsed)
+    ) {
       throw new Error("Invalid response object");
     }
     body = parsed as SakanaChatCompletion;

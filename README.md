@@ -136,18 +136,26 @@ Sakana NamazuのWeb検索・コード実行機能は現在使用していませ�
 
 ## 主なディレクトリ
 
-| パス         | 内容                                      |
-| ------------ | ----------------------------------------- |
-| `blocks/`    | 分析結果のSlack Block Kit表示             |
-| `functions/` | Sakana AI呼び出しとSlack投稿              |
-| `triggers/`  | Shortcutトリガー                          |
-| `frameworks/` | 分析定義・選択肢・プロンプト |
-| `clients/` | Sakana AI APIとの通信 |
-| `services/` | 分析実行・結果検証 |
-| `config/` | 環境変数 |
-| `views/` | モーダル構築・状態管理 |
-| `workflows/` | 入力フォームと処理手順                    |
+| パス          | 内容                          |
+| ------------- | ----------------------------- |
+| `blocks/`     | 分析結果のSlack Block Kit表示 |
+| `functions/`  | Sakana AI呼び出しとSlack投稿  |
+| `triggers/`   | Shortcutトリガー              |
+| `frameworks/` | 分析定義・選択肢・プロンプト  |
+| `clients/`    | Sakana AI APIとの通信         |
+| `services/`   | 分析実行・結果検証            |
+| `config/`     | 環境変数                      |
+| `views/`      | モーダル構築・状態管理        |
+| `workflows/`  | 入力フォームと処理手順        |
 
 ## フレームワークの追加
 
-`frameworks/` に定義ファイルを追加し、`frameworks/index.ts` の一覧に登録します。カテゴリー選択肢、分析観点、固有プロンプトはこの定義から取得します。
+`frameworks/` に定義ファイルを追加し、`frameworks/index.ts`
+の一覧に登録します。カテゴリー選択肢、分析観点、固有プロンプトはこの定義から取得します。
+
+## Development checks
+
+Copy `.env.example` to `.env` and configure local credentials as needed. Run
+`deno task test` and `deno check manifest.ts` before opening a PR. GitHub
+Actions runs the same checks on pull requests and pushes to master. See
+`AGENTS.md` for development conventions.

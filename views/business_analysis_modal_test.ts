@@ -1,5 +1,4 @@
 import {
-  buildBusinessAnalysisModal,
   CATEGORY_ACTION_ID,
   CATEGORY_BLOCK_ID,
   CHANNEL_BLOCK_ID,
@@ -9,7 +8,8 @@ import {
   PROMPT_BLOCK_ID,
   readModalState,
   validateModalState,
-} from "./business_analysis_modal.ts";
+} from "./modal_state.ts";
+import { buildBusinessAnalysisModal } from "./business_analysis_modal.ts";
 
 const assertEquals = (actual: unknown, expected: unknown): void => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

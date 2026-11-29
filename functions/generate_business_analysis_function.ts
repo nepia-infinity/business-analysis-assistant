@@ -1,7 +1,7 @@
 import { DefineFunction, Schema, SlackFunction } from "deno-slack-sdk/mod.ts";
 import { buildAnalysisResultMessage } from "../blocks/framework_table_block.ts";
-import { getEnvValue } from "../utils/env.ts";
-import { generateBusinessAnalysis } from "../utils/sakana_ai_client.ts";
+import { getEnvValue } from "../config/env.ts";
+import { generateBusinessAnalysis } from "../services/business_analysis_service.ts";
 
 export const GenerateBusinessAnalysisFunctionDefinition = DefineFunction({
   callback_id: "generate_business_analysis",

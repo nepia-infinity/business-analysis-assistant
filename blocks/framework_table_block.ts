@@ -1,7 +1,7 @@
 import {
   type FrameworkAnalysisResults,
   getFrameworkDefinition,
-} from "../utils/framework_definitions.ts";
+} from "../frameworks/index.ts";
 
 type RawTextCell = {
   type: "raw_text";

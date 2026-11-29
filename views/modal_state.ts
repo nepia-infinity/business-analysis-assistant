@@ -89,9 +89,10 @@ export const validateModalState = (
   if (!state.framework) {
     errors[getFrameworkBlockId(state.category ?? "unknown")] =
       "分析フレームワークを選択してください";
-  } else if (category && !category.frameworks.some(({ value }) =>
-    value === state.framework
-  )) {
+  } else if (
+    category &&
+    !category.frameworks.some(({ value }) => value === state.framework)
+  ) {
     errors[getFrameworkBlockId(category.value)] =
       "カテゴリーに対応するフレームワークを選択してください";
   }
@@ -101,7 +102,8 @@ export const validateModalState = (
   if (!trimmedPrompt) {
     errors[PROMPT_BLOCK_ID] = "分析したい内容を入力してください";
   } else if (trimmedPrompt.length > MAX_PROMPT_LENGTH) {
-    errors[PROMPT_BLOCK_ID] = `分析対象は${MAX_PROMPT_LENGTH}文字以内で入力してください`;
+    errors[PROMPT_BLOCK_ID] =
+      `分析対象は${MAX_PROMPT_LENGTH}文字以内で入力してください`;
   }
 
   if (Object.keys(errors).length > 0) {

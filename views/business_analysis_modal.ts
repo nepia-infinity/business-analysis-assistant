@@ -8,17 +8,17 @@ import {
 } from "../frameworks/categories.ts";
 
 import {
-  type ModalState,
-  MAX_PROMPT_LENGTH,
-  VIEW_CALLBACK_ID,
-  CATEGORY_BLOCK_ID,
   CATEGORY_ACTION_ID,
-  FRAMEWORK_ACTION_ID,
-  CHANNEL_BLOCK_ID,
+  CATEGORY_BLOCK_ID,
   CHANNEL_ACTION_ID,
-  PROMPT_BLOCK_ID,
-  PROMPT_ACTION_ID,
+  CHANNEL_BLOCK_ID,
+  FRAMEWORK_ACTION_ID,
   getFrameworkBlockId,
+  MAX_PROMPT_LENGTH,
+  type ModalState,
+  PROMPT_ACTION_ID,
+  PROMPT_BLOCK_ID,
+  VIEW_CALLBACK_ID,
 } from "./modal_state.ts";
 
 const plainText = (text: string) => ({ type: "plain_text", text });

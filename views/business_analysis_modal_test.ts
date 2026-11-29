@@ -154,19 +154,25 @@ Deno.test("validateModalState rejects mismatched framework and category", () => 
 });
 
 Deno.test("validateModalState rejects unknown category", () => {
-  assertEquals(validateModalState({
-    category: "unknown",
-    framework: "swot",
-    channel: "C12345",
-    prompt: "分析対象",
-  }).ok, false);
+  assertEquals(
+    validateModalState({
+      category: "unknown",
+      framework: "swot",
+      channel: "C12345",
+      prompt: "分析対象",
+    }).ok,
+    false,
+  );
 });
 
 Deno.test("validateModalState rejects oversized prompt", () => {
-  assertEquals(validateModalState({
-    category: "business-market",
-    framework: "swot",
-    channel: "C12345",
-    prompt: "あ".repeat(501),
-  }).ok, false);
+  assertEquals(
+    validateModalState({
+      category: "business-market",
+      framework: "swot",
+      channel: "C12345",
+      prompt: "あ".repeat(501),
+    }).ok,
+    false,
+  );
 });

@@ -106,7 +106,9 @@ export default SlackFunction(
       });
 
       if (!response.ok) {
-        return { error: response.error ?? "分析フォームの完了処理に失敗しました" };
+        return {
+          error: response.error ?? "分析フォームの完了処理に失敗しました",
+        };
       }
 
       return {};
@@ -120,7 +122,10 @@ export default SlackFunction(
         error: "ビジネス分析の入力がキャンセルされました",
       });
       if (!response.ok) {
-        console.error("分析フォームのキャンセル処理に失敗しました", response.error);
+        console.error(
+          "分析フォームのキャンセル処理に失敗しました",
+          response.error,
+        );
       }
     },
   );

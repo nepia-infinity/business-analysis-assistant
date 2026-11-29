@@ -100,10 +100,14 @@ export default SlackFunction(
         return { response_action: "errors", errors: validation.errors };
       }
 
-      await client.functions.completeSuccess({
+      const response = await client.functions.completeSuccess({
         function_execution_id: body.function_data.execution_id,
         outputs: validation.values,
       });
+
+      if (!response.ok) {
+        return { error: response.error ?? "分析フォームの完了処理に失敗しました" };
+      }
 
       return {};
     },
@@ -111,9 +115,12 @@ export default SlackFunction(
   .addViewClosedHandler(
     VIEW_CALLBACK_ID,
     async ({ body, client }) => {
-      await client.functions.completeError({
+      const response = await client.functions.completeError({
         function_execution_id: body.function_data.execution_id,
         error: "ビジネス分析の入力がキャンセルされました",
       });
+      if (!response.ok) {
+        console.error("分析フォームのキャンセル処理に失敗しました", response.error);
+      }
     },
   );

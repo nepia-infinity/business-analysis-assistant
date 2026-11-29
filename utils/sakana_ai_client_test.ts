@@ -205,3 +205,18 @@ Deno.test("generateBusinessAnalysis reports API errors", async () => {
 
   assertEquals(errorMessage, "Sakana AI request failed: Unauthorized");
 });
+
+Deno.test("generateBusinessAnalysis reports non-JSON HTTP errors", async () => {
+  let errorMessage = "";
+  try {
+    await generateBusinessAnalysis("swot", "分析対象", {
+      apiKey: "test-key",
+      fetcher: () => Promise.resolve(new Response("<html>Unavailable</html>", {
+        status: 503,
+      })),
+    });
+  } catch (error) {
+    errorMessage = error instanceof Error ? error.message : String(error);
+  }
+  assertEquals(errorMessage, "Sakana AI request failed: HTTP 503");
+});

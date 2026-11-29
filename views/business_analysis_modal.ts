@@ -7,6 +7,8 @@ import {
   getFrameworkChoice,
 } from "../utils/framework_categories.ts";
 
+export const MAX_PROMPT_LENGTH = 500;
+
 export const VIEW_CALLBACK_ID = "business_analysis_form";
 export const CATEGORY_BLOCK_ID = "category_block";
 export const CATEGORY_ACTION_ID = "category_select";
@@ -124,6 +126,7 @@ export const buildBusinessAnalysisModal = (state: ModalState = {}) => {
           type: "plain_text_input",
           action_id: PROMPT_ACTION_ID,
           multiline: true,
+          max_length: MAX_PROMPT_LENGTH,
           placeholder: plainText("商品・事業・アイデアなどを入力"),
           ...(state.prompt ? { initial_value: state.prompt } : {}),
         },
@@ -167,15 +170,28 @@ export const validateModalState = (
   const errors: Record<string, string> = {};
   const trimmedPrompt = state.prompt?.trim();
 
+  const category = frameworkCategories.find(({ value }) =>
+    value === state.category
+  );
+  if (!category) {
+    errors[CATEGORY_BLOCK_ID] = "有効なカテゴリーを選択してください";
+  }
   if (!state.framework) {
     errors[getFrameworkBlockId(state.category ?? "unknown")] =
       "分析フレームワークを選択してください";
+  } else if (category && !category.frameworks.some(({ value }) =>
+    value === state.framework
+  )) {
+    errors[getFrameworkBlockId(category.value)] =
+      "カテゴリーに対応するフレームワークを選択してください";
   }
   if (!state.channel) {
     errors[CHANNEL_BLOCK_ID] = "投稿先を選択してください";
   }
   if (!trimmedPrompt) {
     errors[PROMPT_BLOCK_ID] = "分析したい内容を入力してください";
+  } else if (trimmedPrompt.length > MAX_PROMPT_LENGTH) {
+    errors[PROMPT_BLOCK_ID] = `分析対象は${MAX_PROMPT_LENGTH}文字以内で入力してください`;
   }
 
   if (Object.keys(errors).length > 0) {

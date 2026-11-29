@@ -151,3 +151,10 @@ Sakana NamazuのWeb検索・コード実行機能は現在使用していませ�
 ## フレームワークの追加
 
 `frameworks/` に定義ファイルを追加し、`frameworks/index.ts` の一覧に登録します。カテゴリー選択肢、分析観点、固有プロンプトはこの定義から取得します。
+
+## Development checks
+
+Copy `.env.example` to `.env` and configure local credentials as needed.
+Run `deno task test` and `deno check manifest.ts` before opening a PR.
+GitHub Actions runs the same checks on pull requests and pushes to master.
+See `AGENTS.md` for development conventions.

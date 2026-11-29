@@ -126,7 +126,19 @@ export const generateBusinessAnalysis = async (
     signal: AbortSignal.timeout(120_000),
   });
 
-  const body = await response.json() as SakanaChatCompletion;
+  let body: SakanaChatCompletion;
+  try {
+    const parsed: unknown = await response.json();
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      throw new Error("Invalid response object");
+    }
+    body = parsed as SakanaChatCompletion;
+  } catch {
+    if (!response.ok) {
+      throw new Error(`Sakana AI request failed: HTTP ${response.status}`);
+    }
+    throw new Error("Sakana AI returned an invalid response body");
+  }
 
   if (!response.ok) {
     const detail = body.error?.message ?? `HTTP ${response.status}`;
@@ -134,7 +146,7 @@ export const generateBusinessAnalysis = async (
   }
 
   const content = body.choices?.[0]?.message?.content;
-  if (!content) {
+  if (typeof content !== "string" || !content.trim()) {
     throw new Error("Sakana AI returned an empty response");
   }
 

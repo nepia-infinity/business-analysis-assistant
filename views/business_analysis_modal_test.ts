@@ -56,6 +56,13 @@ Deno.test("communication category shows DESC and social style", () => {
   );
 });
 
+Deno.test("behavior change category shows avoidance fuel and familiarize idea", () => {
+  assertEquals(
+    getFrameworkValues("behavior-change"),
+    ["avoidance-fuel", "familiarize-idea"],
+  );
+});
+
 Deno.test("modal keeps the selected framework and entered values", () => {
   const modal = buildBusinessAnalysisModal({
     category: "resources-organization",

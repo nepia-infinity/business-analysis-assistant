@@ -68,6 +68,98 @@ Deno.test("generateBusinessAnalysis requests four DESC fields in order", async (
   assertEquals(actual, expected);
 });
 
+Deno.test("generateBusinessAnalysis requests five avoidance-fuel fields in order", async () => {
+  const expected = {
+    fear: "現状維持を続けると競合に遅れる懸念がある。",
+    loss: "既存顧客や市場シェアを失う可能性がある。",
+    risk: "新しい業務フローへの移行に伴う不確実性がある。",
+    regret: "今判断を見送ると後から機会損失を後悔する恐れがある。",
+    impatience: "手作業の非効率を今すぐ解消したいという要望がある。",
+  };
+  let requestBody: Record<string, unknown> | undefined;
+
+  const actual = await generateBusinessAnalysis(
+    "avoidance-fuel",
+    "新システムの導入に消極的なチーム",
+    {
+      apiKey: "test-key",
+      fetcher: (_input, init) => {
+        requestBody = JSON.parse(String(init?.body));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              choices: [{ message: { content: JSON.stringify(expected) } }],
+            }),
+            { status: 200 },
+          ),
+        );
+      },
+    },
+  );
+
+  const responseFormat = requestBody?.response_format as {
+    json_schema: {
+      schema: { required: string[] };
+    };
+  };
+  assertEquals(
+    responseFormat.json_schema.schema.required,
+    ["fear", "loss", "risk", "regret", "impatience"],
+  );
+  assertEquals(actual, expected);
+});
+
+Deno.test("generateBusinessAnalysis requests seven familiarize-idea fields in order", async () => {
+  const expected = {
+    decision_lead_time: "導入の2週間前に事前共有し検討時間を確保する。",
+    exposure_frequency: "定例会議やチャットで定期的に背景を共有する。",
+    phased_rollout: "一部チームでの試行から段階的に展開する。",
+    familiarity_with_norms: "既存の業務手順と共通する部分を明示する。",
+    face_of_change: "現場経験があり信頼されているリーダーから発信する。",
+    audience_mirroring: "現場で使われている用語や資料形式に合わせる。",
+    familiar_analogy: "日常的に使っているツールの仕組みに喩えて説明する。",
+  };
+  let requestBody: Record<string, unknown> | undefined;
+
+  const actual = await generateBusinessAnalysis(
+    "familiarize-idea",
+    "新しい業務ツールの全社導入",
+    {
+      apiKey: "test-key",
+      fetcher: (_input, init) => {
+        requestBody = JSON.parse(String(init?.body));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              choices: [{ message: { content: JSON.stringify(expected) } }],
+            }),
+            { status: 200 },
+          ),
+        );
+      },
+    },
+  );
+
+  const responseFormat = requestBody?.response_format as {
+    json_schema: {
+      schema: { required: string[] };
+    };
+  };
+  assertEquals(
+    responseFormat.json_schema.schema.required,
+    [
+      "decision_lead_time",
+      "exposure_frequency",
+      "phased_rollout",
+      "familiarity_with_norms",
+      "face_of_change",
+      "audience_mirroring",
+      "familiar_analogy",
+    ],
+  );
+  assertEquals(actual, expected);
+});
+
 Deno.test("generateBusinessAnalysis rejects incomplete results", async () => {
   let errorMessage = "";
 

@@ -6,6 +6,7 @@ export const CATEGORY_NAMES = [
   "resources-organization",
   "goal-setting",
   "communication",
+  "behavior-change",
 ] as const;
 
 export type CategoryName = (typeof CATEGORY_NAMES)[number];
@@ -106,6 +107,25 @@ export const frameworkCategories: FrameworkCategory[] = [
         value: "social-style",
         title: "ソーシャルスタイル分析（行動傾向・接し方）",
         description: "観察できる行動から効果的な接し方を整理します",
+      },
+    ],
+  },
+  {
+    value: "behavior-change",
+    title: "行動変容・変化推進",
+    description: "変化を促すための動機づけや働きかけを整理します",
+    frameworks: [
+      {
+        value: "avoidance-fuel",
+        title: "回避性燃料（恐怖心・喪失感・リスク・後悔・苛立ち）",
+        description:
+          "何もしないことのリスクやコストから変化を促す観点を整理します",
+      },
+      {
+        value: "familiarize-idea",
+        title: "アイデアに慣らすための戦術（惰性克服の7観点）",
+        description:
+          "新しいアイデアへの抵抗を和らげ、親近感を高める7つの観点を整理します",
       },
     ],
   },

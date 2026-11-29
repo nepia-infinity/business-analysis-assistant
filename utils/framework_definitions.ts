@@ -9,6 +9,8 @@ export const FRAMEWORK_NAMES = [
   "smart",
   "desc",
   "social-style",
+  "avoidance-fuel",
+  "familiarize-idea",
 ] as const;
 
 export type FrameworkName = (typeof FRAMEWORK_NAMES)[number];
@@ -129,6 +131,28 @@ export const frameworkDefinitions: Record<FrameworkName, FrameworkDefinition> =
         { key: "estimated_style", label: "推定スタイル" },
         { key: "communication_tips", label: "効果的な接し方" },
         { key: "cautions", label: "判断上の注意" },
+      ],
+    },
+    "avoidance-fuel": {
+      label: "回避性燃料",
+      perspectives: [
+        { key: "fear", label: "Fear（恐怖心）" },
+        { key: "loss", label: "Loss（喪失感）" },
+        { key: "risk", label: "Risk（リスク）" },
+        { key: "regret", label: "Regret（後悔）" },
+        { key: "impatience", label: "Impatience（苛立ち）" },
+      ],
+    },
+    "familiarize-idea": {
+      label: "アイデアに慣らすための戦術",
+      perspectives: [
+        { key: "decision_lead_time", label: "意思決定までの時間" },
+        { key: "exposure_frequency", label: "想起・接触の頻度" },
+        { key: "phased_rollout", label: "変化プロセスの段階化" },
+        { key: "familiarity_with_norms", label: "既存・典型との一致" },
+        { key: "face_of_change", label: "変化の顔（発信者）" },
+        { key: "audience_mirroring", label: "見た目・雰囲気の調和" },
+        { key: "familiar_analogy", label: "身近な喩えの活用" },
       ],
     },
   };

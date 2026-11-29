@@ -25,6 +25,29 @@ Deno.test("DESC prompt asks for feelings, an alternative, and its consequence", 
   assertIncludes(prompt, "提案を実行するとどうなるか");
 });
 
+Deno.test("avoidance-fuel prompt covers risks of inaction and all five perspectives", () => {
+  const prompt = getFrameworkSystemPrompt("avoidance-fuel");
+
+  assertIncludes(prompt, "何もしないことによるリスクやコスト");
+  assertIncludes(prompt, "Fear（恐怖心）");
+  assertIncludes(prompt, "Loss（喪失感）");
+  assertIncludes(prompt, "Risk（リスク）");
+  assertIncludes(prompt, "Regret（後悔）");
+  assertIncludes(prompt, "Impatience（苛立ち）");
+});
+
+Deno.test("familiarize-idea prompt covers all seven perspectives", () => {
+  const prompt = getFrameworkSystemPrompt("familiarize-idea");
+
+  assertIncludes(prompt, "意思決定までの時間");
+  assertIncludes(prompt, "想起・接触の頻度");
+  assertIncludes(prompt, "変化プロセスの段階化");
+  assertIncludes(prompt, "既存・典型との一致");
+  assertIncludes(prompt, "変化の顔（発信者）");
+  assertIncludes(prompt, "見た目・雰囲気の調和");
+  assertIncludes(prompt, "身近な喩えの活用");
+});
+
 Deno.test("all frameworks have a system prompt", () => {
   for (const [key, framework] of Object.entries(frameworkDefinitions)) {
     const prompt = getFrameworkSystemPrompt(key);

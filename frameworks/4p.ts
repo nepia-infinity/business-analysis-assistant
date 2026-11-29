@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "4p",
-  category: "marketing",
+  id: "4p" as const,
+  category: "marketing" as const,
   title: "4P分析（製品・価格・流通・販促）",
   description: "提供者側のマーケティング施策を整理します",
   label: "4P分析",

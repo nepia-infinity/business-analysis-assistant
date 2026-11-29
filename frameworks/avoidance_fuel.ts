@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "avoidance-fuel",
-  category: "behavior-change",
+  id: "avoidance-fuel" as const,
+  category: "behavior-change" as const,
   title: "回避性燃料（恐怖心・喪失感・リスク・後悔・苛立ち）",
   description: "何もしないことのリスクやコストから変化を促す観点を整理します",
   label: "回避性燃料",

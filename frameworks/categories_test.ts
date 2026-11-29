@@ -1,4 +1,4 @@
-import { frameworkDefinitions } from "./index.ts";
+import { frameworkDefinitions, frameworks } from "./index.ts";
 import {
   frameworkCategories,
   getFrameworkCategory,
@@ -50,4 +50,19 @@ Deno.test("getFrameworkCategory rejects an unsupported category", () => {
     errorMessage,
     "Unsupported framework category: unknown",
   );
+});
+
+Deno.test("each framework is categorized once and has unique perspectives", () => {
+  const categorized = frameworkCategories.flatMap((category) =>
+    category.frameworks.map((framework) => framework.value)
+  );
+  assertEquals(new Set(categorized).size, frameworks.length);
+  assertEquals(categorized.length, frameworks.length);
+  assertEquals(new Set(frameworks.map(({ id }) => id)).size, frameworks.length);
+  for (const framework of frameworks) {
+    assertEquals(
+      new Set(framework.perspectives.map(({ key }) => key)).size,
+      framework.perspectives.length,
+    );
+  }
 });

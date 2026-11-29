@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "vrio",
-  category: "resources-organization",
+  id: "vrio" as const,
+  category: "resources-organization" as const,
   title: "VRIO分析（価値・希少性・模倣困難性・組織）",
   description: "経営資源の競争優位性を評価します",
   label: "VRIO分析",

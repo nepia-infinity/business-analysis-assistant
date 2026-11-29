@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "3c",
-  category: "business-market",
+  id: "3c" as const,
+  category: "business-market" as const,
   title: "3C分析（顧客・競合・自社）",
   description: "顧客・競合・自社の観点から整理します",
   label: "3C分析",

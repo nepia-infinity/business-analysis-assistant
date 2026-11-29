@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "desc",
-  category: "communication",
+  id: "desc" as const,
+  category: "communication" as const,
   title: "DESC法（説明・気持ち・提案・結果）",
   description: "相手に伝える言葉を4段階で組み立てます",
   label: "DESC法",

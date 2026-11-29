@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "smart",
-  category: "goal-setting",
+  id: "smart" as const,
+  category: "goal-setting" as const,
   title: "SMARTフレームワーク（具体性・測定・達成可能性・関連性・期限）",
   description: "目標を5つの観点から具体化します",
   label: "SMARTフレームワーク",

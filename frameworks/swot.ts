@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "swot",
-  category: "business-market",
+  id: "swot" as const,
+  category: "business-market" as const,
   title: "SWOT分析（強み・弱み・機会・脅威）",
   description: "内部要因と外部要因を整理します",
   label: "SWOT分析",

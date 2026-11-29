@@ -1,6 +1,12 @@
-import { type FrameworkAnalysisResults, getFrameworkDefinition } from "../frameworks/index.ts";
+import {
+  type FrameworkAnalysisResults,
+  getFrameworkDefinition,
+} from "../frameworks/index.ts";
 import { getFrameworkSystemPrompt } from "../frameworks/system_prompt.ts";
-import { requestCompletion, type SakanaClientOptions } from "../clients/sakana_ai_client.ts";
+import {
+  requestCompletion,
+  type SakanaClientOptions,
+} from "../clients/sakana_ai_client.ts";
 import { parseAnalysisResults } from "./analysis_result_validator.ts";
 
 /**
@@ -22,31 +28,34 @@ export const generateBusinessAnalysis = async (
     ]),
   );
   const required = framework.perspectives.map(({ key }) => key);
-  const content = await requestCompletion({
-  messages: [
+  const content = await requestCompletion(
     {
-      role: "system",
-      content: getFrameworkSystemPrompt(frameworkName),
-    },
-    {
-      role: "user",
-      content:
-        `${framework.label}を実施してください。\n\n分析対象:\n${userPrompt.trim()}`,
-    },
-  ],
-  response_format: {
-    type: "json_schema",
-    json_schema: {
-      name: `${frameworkName}_analysis`,
-      strict: true,
-      schema: {
-        type: "object",
-        properties,
-        required,
-        additionalProperties: false,
+      messages: [
+        {
+          role: "system",
+          content: getFrameworkSystemPrompt(frameworkName),
+        },
+        {
+          role: "user",
+          content:
+            `${framework.label}を実施してください。\n\n分析対象:\n${userPrompt.trim()}`,
+        },
+      ],
+      response_format: {
+        type: "json_schema",
+        json_schema: {
+          name: `${frameworkName}_analysis`,
+          strict: true,
+          schema: {
+            type: "object",
+            properties,
+            required,
+            additionalProperties: false,
+          },
+        },
       },
     },
-  },
-  }, options);
+    options,
+  );
   return parseAnalysisResults(content, required);
 };

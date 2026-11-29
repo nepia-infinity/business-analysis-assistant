@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "pest",
-  category: "business-market",
+  id: "pest" as const,
+  category: "business-market" as const,
   title: "PEST分析（政治・経済・社会・技術）",
   description: "事業を取り巻く外部環境を整理します",
   label: "PEST分析",

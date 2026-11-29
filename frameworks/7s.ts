@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "7s",
-  category: "resources-organization",
+  id: "7s" as const,
+  category: "resources-organization" as const,
   title: "マッキンゼーの7S（組織の7要素）",
   description: "戦略・組織構造・制度・人材などを整理します",
   label: "マッキンゼーの7S",

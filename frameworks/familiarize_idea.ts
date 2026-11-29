@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "familiarize-idea",
-  category: "behavior-change",
+  id: "familiarize-idea" as const,
+  category: "behavior-change" as const,
   title: "アイデアに慣らすための戦術（惰性克服の7観点）",
   description: "新しいアイデアへの抵抗を和らげ、親近感を高める7つの観点を整理します",
   label: "アイデアに慣らすための戦術",

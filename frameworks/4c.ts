@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "4c",
-  category: "marketing",
+  id: "4c" as const,
+  category: "marketing" as const,
   title: "4C分析（顧客価値・コスト・利便性・対話）",
   description: "顧客側から提供価値を整理します",
   label: "4C分析",

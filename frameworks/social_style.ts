@@ -1,8 +1,8 @@
 import type { FrameworkDefinition } from "./types.ts";
 
 export default {
-  id: "social-style",
-  category: "communication",
+  id: "social-style" as const,
+  category: "communication" as const,
   title: "ソーシャルスタイル分析（行動傾向・接し方）",
   description: "観察できる行動から効果的な接し方を整理します",
   label: "ソーシャルスタイル分析",

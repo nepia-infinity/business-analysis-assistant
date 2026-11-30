@@ -1,7 +1,7 @@
 # Business Analysis Assistant
 
 商品・事業・アイデアを、Sakana AIの日本語特化LLM Sakana
-Namazuで分析するSlackアプリです。分析結果はSlackに表形式で投稿されます。
+Namazuで分析するSlackアプリです。
 
 ## 対応フレームワーク
 
@@ -25,7 +25,7 @@ Namazuで分析するSlackアプリです。分析結果はSlackに表形式で�
 - [Slack CLI](https://docs.slack.dev/tools/slack-cli/)
 - [Deno](https://deno.com/)
 - [Git](https://git-scm.com/)
-- Slack有料プランの開発用ワークスペース
+- Slack有料プラン
 - [Sakana AI APIキー](https://console.sakana.ai/)
 
 各ツールのインストール・認証方法は公式サイトをご覧ください。
@@ -44,7 +44,7 @@ SAKANA_AI_API_KEY=fish_...
 BUSINESS_ANALYSIS_DEFAULT_CHANNEL_ID=C0123456789
 ```
 
-APIキーと、分析結果のデフォルト投稿先チャンネルIDを設定してください。APIキーはGitに登録しないでください。
+APIキーと、分析結果のデフォルト投稿先チャンネルIDを設定してください。
 
 ## ローカル実行
 

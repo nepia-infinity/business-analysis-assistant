@@ -200,6 +200,46 @@ Deno.test("generateBusinessAnalysis requests four SCQA fields in order", async (
   assertEquals(actual, expected);
 });
 
+Deno.test("generateBusinessAnalysis requests three SBI fields in order", async () => {
+  const expected = {
+    situation: "今朝の午前11時のチームミーティングで、",
+    behavior: "チームに1か月の予算について話しているときに話に割って入った。",
+    impact:
+      "他のメンバーにも同様の進め方をしてしまうのではないかと少し心配している。",
+  };
+  let requestBody: Record<string, unknown> | undefined;
+
+  const actual = await generateBusinessAnalysis(
+    "sbi",
+    "チームミーティングで予算説明中に話を遮られた件のフィードバック",
+    {
+      apiKey: "test-key",
+      fetcher: (_input, init) => {
+        requestBody = JSON.parse(String(init?.body));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              choices: [{ message: { content: JSON.stringify(expected) } }],
+            }),
+            { status: 200 },
+          ),
+        );
+      },
+    },
+  );
+
+  const responseFormat = requestBody?.response_format as {
+    json_schema: {
+      schema: { required: string[] };
+    };
+  };
+  assertEquals(
+    responseFormat.json_schema.schema.required,
+    ["situation", "behavior", "impact"],
+  );
+  assertEquals(actual, expected);
+});
+
 Deno.test("generateBusinessAnalysis rejects incomplete results", async () => {
   let errorMessage = "";
 

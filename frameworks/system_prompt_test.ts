@@ -57,6 +57,15 @@ Deno.test("scqa prompt covers all four steps", () => {
   assertIncludes(prompt, "Answer（答え）");
 });
 
+Deno.test("sbi prompt covers situation, behavior, and impact", () => {
+  const prompt = getFrameworkSystemPrompt("sbi");
+
+  assertIncludes(prompt, "Situation（状況）");
+  assertIncludes(prompt, "Behavior（行動）");
+  assertIncludes(prompt, "Impact（影響）");
+  assertIncludes(prompt, "事実ベース");
+});
+
 Deno.test("all frameworks have a system prompt", () => {
   for (const [key, framework] of Object.entries(frameworkDefinitions)) {
     const prompt = getFrameworkSystemPrompt(key);

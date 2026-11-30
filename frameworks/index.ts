@@ -11,6 +11,7 @@ import framework_social_style from "./social_style.ts";
 import framework_avoidance_fuel from "./avoidance_fuel.ts";
 import framework_familiarize_idea from "./familiarize_idea.ts";
 import framework_scqa from "./scqa.ts";
+import framework_sbi from "./sbi.ts";
 export type {
   FrameworkAnalysisResults,
   FrameworkDefinition,
@@ -31,6 +32,7 @@ export const frameworks = [
   framework_avoidance_fuel,
   framework_familiarize_idea,
   framework_scqa,
+  framework_sbi,
 ] as const;
 
 export type FrameworkName = (typeof frameworks)[number]["id"];

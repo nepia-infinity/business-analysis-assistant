@@ -1,6 +1,7 @@
 # Business Analysis Assistant
 
-商品・事業・アイデアを、Sakana AIの日本語特化LLM Sakana Namazuで分析するSlackアプリです。分析結果はSlackに表形式で投稿されます。
+商品・事業・アイデアを、Sakana AIの日本語特化LLM Sakana
+Namazuで分析するSlackアプリです。分析結果はSlackに表形式で投稿されます。
 
 ## 対応フレームワーク
 
@@ -17,6 +18,7 @@
 11. 回避性燃料（引用：「変化を嫌う人」を動かすより引用）
 12. アイデアに慣らすための戦術（引用：「変化を嫌う人」を動かすより引用）
 13. SCQA
+14. SBI
 
 ## 必要なもの
 
@@ -76,6 +78,7 @@ deno task test
 deno check manifest.ts
 ```
 
-フレームワークの追加は `frameworks/` と `frameworks/index.ts` を編集します。開発ルールは [AGENTS.md](AGENTS.md) を参照してください。
+フレームワークの追加は `frameworks/` と `frameworks/index.ts`
+を編集します。開発ルールは [AGENTS.md](AGENTS.md) を参照してください。
 
 ※ 分析はフォームの入力情報に基づきます。Web検索・コード実行は使用していません。

@@ -49,10 +49,10 @@ Deno.test("goal setting category shows SMART", () => {
   );
 });
 
-Deno.test("communication category shows DESC and social style", () => {
+Deno.test("communication category shows DESC, social style, and SCQA", () => {
   assertEquals(
     getFrameworkValues("communication"),
-    ["desc", "social-style"],
+    ["desc", "social-style", "scqa"],
   );
 });
 

@@ -160,6 +160,46 @@ Deno.test("generateBusinessAnalysis requests seven familiarize-idea fields in or
   assertEquals(actual, expected);
 });
 
+Deno.test("generateBusinessAnalysis requests four SCQA fields in order", async () => {
+  const expected = {
+    situation: "主力サービスの利用者は前年比で安定して推移している。",
+    complication: "直近3か月で無料トライアルからの有料転換率が低下している。",
+    question: "有料転換率を回復させるにはどの施策を優先すべきか。",
+    answer: "オンボーディング導線の見直しと初回活用支援の導入を優先する。",
+  };
+  let requestBody: Record<string, unknown> | undefined;
+
+  const actual = await generateBusinessAnalysis(
+    "scqa",
+    "SaaSの有料転換率改善提案",
+    {
+      apiKey: "test-key",
+      fetcher: (_input, init) => {
+        requestBody = JSON.parse(String(init?.body));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              choices: [{ message: { content: JSON.stringify(expected) } }],
+            }),
+            { status: 200 },
+          ),
+        );
+      },
+    },
+  );
+
+  const responseFormat = requestBody?.response_format as {
+    json_schema: {
+      schema: { required: string[] };
+    };
+  };
+  assertEquals(
+    responseFormat.json_schema.schema.required,
+    ["situation", "complication", "question", "answer"],
+  );
+  assertEquals(actual, expected);
+});
+
 Deno.test("generateBusinessAnalysis rejects incomplete results", async () => {
   let errorMessage = "";
 

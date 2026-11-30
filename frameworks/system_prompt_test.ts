@@ -48,6 +48,15 @@ Deno.test("familiarize-idea prompt covers all seven perspectives", () => {
   assertIncludes(prompt, "身近な喩えの活用");
 });
 
+Deno.test("scqa prompt covers all four steps", () => {
+  const prompt = getFrameworkSystemPrompt("scqa");
+
+  assertIncludes(prompt, "Situation（状況）");
+  assertIncludes(prompt, "Complication（複雑化／問題）");
+  assertIncludes(prompt, "Question（問い）");
+  assertIncludes(prompt, "Answer（答え）");
+});
+
 Deno.test("all frameworks have a system prompt", () => {
   for (const [key, framework] of Object.entries(frameworkDefinitions)) {
     const prompt = getFrameworkSystemPrompt(key);

@@ -1,6 +1,6 @@
 # Business Analysis Assistant
 
-商品・事業・アイデアを、Sakana AIの日本語特化LLM Sakana
+商品・事業・アイデアを、[Sakana AI](https://sakana.ai/ja/)の日本語特化LLM Sakana
 Namazuで分析するSlackアプリです。
 
 ## 対応フレームワーク
